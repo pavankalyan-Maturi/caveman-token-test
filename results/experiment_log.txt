@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/caveman-token-test/caveman-token-test/caveman/run.py", line 68, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/caveman-token-test/caveman-token-test/caveman/run.py", line 62, in main
+    records = run(a.provider, a.model, a.data, a.n, a.out, a.max_tokens)
+  File "/home/runner/work/caveman-token-test/caveman-token-test/caveman/run.py", line 30, in run
+    reply = provider.ask(system, user)
+  File "/home/runner/work/caveman-token-test/caveman-token-test/caveman/providers.py", line 37, in ask
+    msg = self.client.messages.create(thinking={"type": "disabled"}, **kwargs)
+  File "/home/runner/work/caveman-token-test/caveman-token-test/.venv/lib/python3.14/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+TypeError: Messages.create() got an unexpected keyword argument 'temperature'
+Running 3 questions x 3 styles on anthropic:claude-haiku-5-5
