@@ -1,0 +1,164 @@
+Running 30 questions x 3 styles on anthropic:claude-haiku-5-5
+  question 1/30 done
+  question 2/30 done
+  question 3/30 done
+  question 4/30 done
+  question 5/30 done
+  question 6/30 done
+  question 7/30 done
+  question 8/30 done
+  question 9/30 done
+  question 10/30 done
+  question 11/30 done
+  question 12/30 done
+  question 13/30 done
+  question 14/30 done
+  question 15/30 done
+  question 16/30 done
+  question 17/30 done
+  question 18/30 done
+  question 19/30 done
+  question 20/30 done
+  question 21/30 done
+  question 22/30 done
+  question 23/30 done
+  question 24/30 done
+  question 25/30 done
+  question 26/30 done
+  question 27/30 done
+  question 28/30 done
+  question 29/30 done
+  question 30/30 done
+Saved 90 calls to results/claude-haiku-5-5_run1.jsonl
+
+Model: claude-haiku-5-5   Questions per style: 30
+Style                                 Accuracy   In tok  Out tok  Out vs normal       Cost  Cost vs normal
+----------------------------------------------------------------------------------------------------------
+Normal                                   29/30    3,629    3,775            +0%    $0.0023             +0%
+Caveman answer (output squashed)         29/30    4,229    2,343           -38%    $0.0016            -29%
+Caveman prompt (input squashed)          26/30    2,982    5,537           +47%    $0.0031            +36%
+
+Token counts are the provider's own usage numbers. Default sampling (current Claude models do not accept temperature), so compare across repeats.
+Running 30 questions x 3 styles on anthropic:claude-haiku-5-5
+  question 1/30 done
+  question 2/30 done
+  question 3/30 done
+  question 4/30 done
+  question 5/30 done
+  question 6/30 done
+  question 7/30 done
+  question 8/30 done
+  question 9/30 done
+  question 10/30 done
+  question 11/30 done
+  question 12/30 done
+  question 13/30 done
+  question 14/30 done
+  question 15/30 done
+  question 16/30 done
+  question 17/30 done
+  question 18/30 done
+  question 19/30 done
+  question 20/30 done
+  question 21/30 done
+  question 22/30 done
+  question 23/30 done
+  question 24/30 done
+  question 25/30 done
+  question 26/30 done
+  question 27/30 done
+  question 28/30 done
+  question 29/30 done
+  question 30/30 done
+Saved 90 calls to results/claude-haiku-5-5_run2.jsonl
+
+Model: claude-haiku-5-5   Questions per style: 30
+Style                                 Accuracy   In tok  Out tok  Out vs normal       Cost  Cost vs normal
+----------------------------------------------------------------------------------------------------------
+Normal                                   29/30    3,629    3,884            +0%    $0.0023             +0%
+Caveman answer (output squashed)         29/30    4,229    2,409           -38%    $0.0016            -29%
+Caveman prompt (input squashed)          26/30    2,982    6,144           +58%    $0.0034            +46%
+
+Token counts are the provider's own usage numbers. Default sampling (current Claude models do not accept temperature), so compare across repeats.
+Running 30 questions x 3 styles on anthropic:claude-haiku-5-5
+  question 1/30 done
+  question 2/30 done
+  question 3/30 done
+  question 4/30 done
+  question 5/30 done
+  question 6/30 done
+  question 7/30 done
+  question 8/30 done
+  question 9/30 done
+  question 10/30 done
+  question 11/30 done
+  question 12/30 done
+  question 13/30 done
+  question 14/30 done
+  question 15/30 done
+  question 16/30 done
+  question 17/30 done
+  question 18/30 done
+  question 19/30 done
+  question 20/30 done
+  question 21/30 done
+  question 22/30 done
+  question 23/30 done
+  question 24/30 done
+  question 25/30 done
+  question 26/30 done
+  question 27/30 done
+  question 28/30 done
+  question 29/30 done
+  question 30/30 done
+Saved 90 calls to results/claude-haiku-5-5_run3.jsonl
+
+Model: claude-haiku-5-5   Questions per style: 30
+Style                                 Accuracy   In tok  Out tok  Out vs normal       Cost  Cost vs normal
+----------------------------------------------------------------------------------------------------------
+Normal                                   29/30    3,629    3,806            +0%    $0.0023             +0%
+Caveman answer (output squashed)         29/30    4,229    2,414           -37%    $0.0016            -28%
+Caveman prompt (input squashed)          27/30    2,982    5,320           +40%    $0.0030            +31%
+
+Token counts are the provider's own usage numbers. Default sampling (current Claude models do not accept temperature), so compare across repeats.
+Running 30 questions x 3 styles on anthropic:claude-sonnet-5-5
+  question 1/30 done
+  question 2/30 done
+  question 3/30 done
+  question 4/30 done
+  question 5/30 done
+  question 6/30 done
+  question 7/30 done
+  question 8/30 done
+  question 9/30 done
+  question 10/30 done
+  question 11/30 done
+  question 12/30 done
+  question 13/30 done
+  question 14/30 done
+  question 15/30 done
+  question 16/30 done
+  question 17/30 done
+  question 18/30 done
+  question 19/30 done
+  question 20/30 done
+  question 21/30 done
+  question 22/30 done
+  question 23/30 done
+  question 24/30 done
+  question 25/30 done
+  question 26/30 done
+  question 27/30 done
+  question 28/30 done
+  question 29/30 done
+  question 30/30 done
+Saved 90 calls to results/claude-sonnet-5-5_run1.jsonl
+
+Model: claude-sonnet-5-5   Questions per style: 30
+Style                                 Accuracy   In tok  Out tok  Out vs normal       Cost  Cost vs normal
+----------------------------------------------------------------------------------------------------------
+Normal                                   29/30    3,629    3,445            +0%    $0.0417             +0%
+Caveman answer (output squashed)         29/30    4,229    2,342           -32%    $0.0319            -24%
+Caveman prompt (input squashed)          29/30    2,982    5,360           +56%    $0.0596            +43%
+
+Token counts are the provider's own usage numbers. Default sampling (current Claude models do not accept temperature), so compare across repeats.
