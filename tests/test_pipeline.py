@@ -21,3 +21,14 @@ def test_dataset_is_the_fixed_sample():
     rows = [json.loads(l) for l in open("data/gsm8k_sample30.jsonl")]
     assert len(rows) == 30
     assert all(r["answer"].lstrip("-").replace(".", "").isdigit() for r in rows)
+
+
+def test_summary_pools_repeats(tmp_path):
+    from caveman.summary import load, pooled_table
+
+    for i in (1, 2):
+        run("fake", "claude-haiku-5-5", "data/gsm8k_sample30.jsonl", 2, str(tmp_path / f"m_run{i}.jsonl"))
+    runs = load(str(tmp_path))
+    t = pooled_table(runs["claude-haiku-5-5"])
+    assert t["normal"]["runs"] == 2 and t["normal"]["answers"] == 4
+    assert t["caveman_answer"]["output_tokens"] < t["normal"]["output_tokens"]
