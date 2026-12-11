@@ -12,6 +12,10 @@ It compares three prompt styles on the same 30 grade-school maths questions (GSM
 
 Each answer is graded against the dataset's gold number, and tokens come from the provider's own usage report, not an estimate.
 
+## Screen recording
+
+[docs/demo-recording.mp4](docs/demo-recording.mp4), about 1 minute, one unedited take. It starts from a fresh clone of this repo, runs the tests, shows the commits made by the real API runs, opens one raw result line, then prints the summary and the bill calculator. The commands are typed by [docs/record_demo.sh](docs/record_demo.sh) so the take is repeatable; everything shown is real output.
+
 ## Results (real runs, December 2026)
 
 Claude Haiku 5.5, 3 full runs of 30 questions, plus Claude Sonnet 5.5, 1 run. Thinking was turned off so only the visible answer is counted. Total API spend for all 360 calls: about 15 cents.
