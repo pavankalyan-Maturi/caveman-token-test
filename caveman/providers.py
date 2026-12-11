@@ -23,22 +23,28 @@ class AnthropicProvider:
         self.model = model
         self.max_tokens = max_tokens
 
+    def _thinking_off(self) -> dict:
+        """The request field that turns extended thinking off for this model.
+
+        Thinking tokens are billed as output but are not the visible answer, which is
+        where caveman mode acts. So we measure with thinking off.
+        Claude Sonnet 5.5 rejects {"type": "disabled"} and uses "between_tools" instead.
+        Claude Haiku 5.5 accepts "disabled" at its default effort.
+        """
+        if self.model.startswith("claude-sonnet-5-5"):
+            return {"type": "between_tools"}
+        return {"type": "disabled"}
+
     def ask(self, system: str, user: str) -> Reply:
-        kwargs = dict(
+        # No temperature: current Claude models reject sampling parameters, so every
+        # run uses the model's default sampling. That is why we repeat runs.
+        msg = self.client.messages.create(
             model=self.model,
             max_tokens=self.max_tokens,
             system=system,
             messages=[{"role": "user", "content": user}],
-            temperature=0,
+            thinking=self._thinking_off(),
         )
-        try:
-            # Thinking tokens are billed as output. Turn thinking off so we only
-            # measure the visible answer, where caveman mode acts.
-            msg = self.client.messages.create(thinking={"type": "disabled"}, **kwargs)
-        except Exception as err:  # some models reject the field
-            if "thinking" not in str(err).lower():
-                raise
-            msg = self.client.messages.create(**kwargs)
         text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
         return Reply(text, msg.usage.input_tokens, msg.usage.output_tokens)
 

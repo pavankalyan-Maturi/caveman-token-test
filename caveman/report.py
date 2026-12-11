@@ -53,7 +53,7 @@ def print_report(records: list[dict]) -> None:
         print(f"{LABELS[style]:<36}{acc:>10}{v['input_tokens']:>9,}{v['output_tokens']:>9,}{out_delta:>15}{cost:>11}{cost_delta:>16}")
     if not s["priced"]:
         print("\n(No list price known for this model, so cost is not shown. Tokens are still real.)")
-    print("\nToken counts are the provider's own usage numbers. Single run, temperature 0.")
+    print("\nToken counts are the provider's own usage numbers. Default sampling (current Claude models do not accept temperature), so compare across repeats.")
 
 
 def main():
