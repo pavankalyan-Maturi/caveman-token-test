@@ -12,9 +12,10 @@ It compares three prompt styles on the same 30 grade-school maths questions (GSM
 
 Each answer is graded against the dataset's gold number, and tokens come from the provider's own usage report, not an estimate.
 
-## Screen recording
+## Screen recordings
 
-[docs/demo-recording.mp4](docs/demo-recording.mp4) ([direct download](https://github.com/pavankalyan-Maturi/caveman-token-test/raw/main/docs/demo-recording.mp4)), about 1 minute, one unedited take. It starts from a fresh clone of this repo, runs the tests, shows the commits made by the real API runs, opens one raw result line, then prints the summary and the bill calculator. The commands are typed by [docs/record_demo.sh](docs/record_demo.sh) so the take is repeatable; everything shown is real output.
+1. **Live run on the author's own machine** ([docs/live-run-recording.mp4](docs/live-run-recording.mp4), [direct download](https://github.com/pavankalyan-Maturi/caveman-token-test/raw/main/docs/live-run-recording.mp4)), about 50 seconds, one take. Windows PowerShell: the 16 tests pass, then a live run makes 9 real calls to Claude Haiku 5.5 and prints the table, then the pooled summary of the saved full runs. The video was reduced in size for GitHub (smaller frame size, 15 frames per second, silent audio track removed); nothing was cut.
+2. **Fresh-clone run** ([docs/demo-recording.mp4](docs/demo-recording.mp4)), about 1 minute, one unedited take in a clean Linux container. It starts from `git clone`, runs the tests, shows the commits made by the real API runs, opens one raw result, then prints the summary and the bill calculator. The commands are typed by [docs/record_demo.sh](docs/record_demo.sh) so the take is repeatable.
 
 ## Results (real runs, December 2026)
 
@@ -73,7 +74,7 @@ You need Python 3.10 or newer and [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/pavankalyan-Maturi/caveman-token-test
 cd caveman-token-test
 uv sync
-uv run pytest          # 15 tests, no API key needed
+uv run pytest          # 16 tests, no API key needed
 ```
 
 The tests use a fake offline model, so they are free and check the pipeline, grading, prompt squashing and the bill arithmetic (including the numbers above).
@@ -113,7 +114,7 @@ Each result line in `results/*.jsonl` keeps the exact message sent, the model's 
 - 30 GSM8K test questions, picked with `random.seed(42)` from the 1,319 in the test set (ids are in the data file).
 - Three styles, same questions, same max tokens (1,024), thinking off.
 - Claude Haiku 5.5 three times, Claude Sonnet 5.5 once.
-- 15 offline unit tests: prompt squashing, answer extraction, cost arithmetic (including both cache-read rates), the OpenAI-compatible provider against a stub, and the full pipeline with a fake model. They run on every push in GitHub Actions.
+- 16 offline unit tests: prompt squashing, answer extraction, cost arithmetic (including both cache-read rates), the OpenAI-compatible provider against a stub, and the full pipeline with a fake model. They run on every push in GitHub Actions.
 - I checked the one question every style "missed" (gsm8k-test-1309) against the original dataset. The gold label is wrong: its worked solution adds 400 where Sarah's 300 belongs, so the true total is 2,180 and all models answered 2,180. I left the label as published and flagged it in the summary. Counting it, Normal and Caveman answer are 30 out of 30 per run.
 
 ## The important limitation
