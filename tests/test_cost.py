@@ -20,6 +20,13 @@ def test_caching_example():
     assert both["saving_pct"] == pytest.approx(79.2, abs=0.05)
 
 
+def test_caching_at_sonnet_5_5_cache_rate():
+    # Sonnet 5.5 cache reads are $0.10 per million, 0.05x its $2 input price.
+    cached = agent_step(output_cut=0.0, cached_share=0.9, cache_read_multiplier=0.05)
+    assert cached["after_usd"] == pytest.approx(0.0108)
+    assert cached["saving_pct"] == pytest.approx(76.0, abs=0.05)
+
+
 def test_prices_and_cost():
     assert price_for("claude-haiku-5-5") == (0.10, 0.50)
     assert price_for("claude-sonnet-5-5-20261001") == (2.0, 10.0)

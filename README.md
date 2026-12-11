@@ -14,7 +14,7 @@ Each answer is graded against the dataset's gold number, and tokens come from th
 
 ## Screen recording
 
-[docs/demo-recording.mp4](docs/demo-recording.mp4), about 1 minute, one unedited take. It starts from a fresh clone of this repo, runs the tests, shows the commits made by the real API runs, opens one raw result line, then prints the summary and the bill calculator. The commands are typed by [docs/record_demo.sh](docs/record_demo.sh) so the take is repeatable; everything shown is real output.
+[docs/demo-recording.mp4](docs/demo-recording.mp4) ([direct download](https://github.com/pavankalyan-Maturi/caveman-token-test/raw/main/docs/demo-recording.mp4)), about 1 minute, one unedited take. It starts from a fresh clone of this repo, runs the tests, shows the commits made by the real API runs, opens one raw result line, then prints the summary and the bill calculator. The commands are typed by [docs/record_demo.sh](docs/record_demo.sh) so the take is repeatable; everything shown is real output.
 
 ## Results (real runs, December 2026)
 
@@ -53,9 +53,11 @@ Prompt caching (90% of input read from cache)        $0.0126    72.0%
 Both                                                 $0.0094    79.2%
 
 Input is 89% of the baseline cost.
+Caching assumes cache reads at 0.1x the input price and ignores the one-time cache write (1.25x).
+Claude Sonnet 5.5 and Opus 5.5 charge 0.05x for cache reads; try --cache-read 0.05.
 ```
 
-Even granting the popular "65% fewer output tokens" claim, caveman answers save about 7% of an agent step, while prompt caching saves about 72%. The prices are Claude Sonnet 5.5 list prices; change them with `--input-price` and `--output-price`.
+Even granting the popular "65% fewer output tokens" claim, caveman answers save about 7% of an agent step, while prompt caching saves about 72%. Input and output prices are Claude Sonnet 5.5 list prices; change them with `--input-price` and `--output-price`. Caching uses the general 0.1x cache-read rate. Sonnet 5.5 itself charges only 0.05x, so with `--cache-read 0.05` caching saves 76% and both together 83%.
 
 A real example of how the squashed prompt loses meaning (question gsm8k-test-51):
 
@@ -71,7 +73,7 @@ You need Python 3.10 or newer and [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/pavankalyan-Maturi/caveman-token-test
 cd caveman-token-test
 uv sync
-uv run pytest          # 13 tests, no API key needed
+uv run pytest          # 15 tests, no API key needed
 ```
 
 The tests use a fake offline model, so they are free and check the pipeline, grading, prompt squashing and the bill arithmetic (including the numbers above).
@@ -100,7 +102,7 @@ ollama pull qwen2.5:7b
 OPENAI_BASE_URL=http://localhost:11434/v1 uv run python -m caveman.run --provider openai --model qwen2.5:7b -n 30
 ```
 
-Any OpenAI-compatible endpoint works the same way. Cost is shown only for models with a known list price; token counts are always shown.
+Any OpenAI-compatible endpoint works the same way. This path is unit-tested against a stub client, but I did not run it against a real Ollama model for this submission. Cost is shown only for models with a known list price; token counts are always shown.
 
 **Run it in GitHub Actions** (this is how the results above were made): add `ANTHROPIC_API_KEY` as a repository secret, set the models in `experiment.json`, and push a commit whose message contains `[run-experiment]`. The workflow runs the experiment, writes the log to `results/experiment_log.txt` and commits the results back. Run logs are public under the Actions tab.
 
@@ -111,7 +113,7 @@ Each result line in `results/*.jsonl` keeps the exact message sent, the model's 
 - 30 GSM8K test questions, picked with `random.seed(42)` from the 1,319 in the test set (ids are in the data file).
 - Three styles, same questions, same max tokens (1,024), thinking off.
 - Claude Haiku 5.5 three times, Claude Sonnet 5.5 once.
-- Unit tests for prompt squashing, answer extraction, cost arithmetic and the full pipeline (fake provider).
+- 15 offline unit tests: prompt squashing, answer extraction, cost arithmetic (including both cache-read rates), the OpenAI-compatible provider against a stub, and the full pipeline with a fake model. They run on every push in GitHub Actions.
 - I checked the one question every style "missed" (gsm8k-test-1309) against the original dataset. The gold label is wrong: its worked solution adds 400 where Sarah's 300 belongs, so the true total is 2,180 and all models answered 2,180. I left the label as published and flagged it in the summary. Counting it, Normal and Caveman answer are 30 out of 30 per run.
 
 ## The important limitation
@@ -124,6 +126,7 @@ Smaller limits worth knowing:
 - Current Claude models do not accept a temperature setting, so runs use default sampling. That is why Haiku was run three times; the spread is shown.
 - The prompt squasher here is a simple word filter. A smarter compressor (for example LLMLingua) may lose less meaning.
 - Prompt caching in the bill calculator is arithmetic from list prices, not a measured run.
+- The Ollama and OpenAI-compatible path was checked only against a stub, not a live local model.
 
 ## Claims I did not verify myself
 

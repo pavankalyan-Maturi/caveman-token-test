@@ -35,6 +35,9 @@ def main():
     p.add_argument("--output-tokens", type=int, default=500)
     p.add_argument("--input-price", type=float, default=2.0, help="$ per million input tokens")
     p.add_argument("--output-price", type=float, default=10.0, help="$ per million output tokens")
+    p.add_argument("--cache-read", type=float, default=0.1,
+                   help="cache read price as a fraction of the input price (0.1 on most Claude models, "
+                        "0.05 on Claude Sonnet 5.5 and Opus 5.5)")
     a = p.parse_args()
     print(f"One agent step: {a.input_tokens:,} tokens in, {a.output_tokens:,} out "
           f"(${a.input_price}/M in, ${a.output_price}/M out)\n")
@@ -47,10 +50,13 @@ def main():
     print(f"{'Change':<48}{'Cost/step':>12}{'Saving':>9}")
     print(f"{'Nothing (baseline)':<48}{'$' + format(base['before_usd'], '.4f'):>12}{'0.0%':>9}")
     for label, kw in rows:
-        r = agent_step(a.input_tokens, a.output_tokens, a.input_price, a.output_price, **kw)
+        r = agent_step(a.input_tokens, a.output_tokens, a.input_price, a.output_price,
+                       cache_read_multiplier=a.cache_read, **kw)
         print(f"{label:<48}{'$' + format(r['after_usd'], '.4f'):>12}{format(r['saving_pct'], '.1f') + '%':>9}")
     print(f"\nInput is {base['input_share_before']:.0%} of the baseline cost.")
-    print("Caching assumes cache reads at 0.1x the input price and ignores the one-time cache write (1.25x).")
+    print(f"Caching assumes cache reads at {a.cache_read:g}x the input price and ignores the one-time cache write (1.25x).")
+    if a.cache_read == 0.1:
+        print("Claude Sonnet 5.5 and Opus 5.5 charge 0.05x for cache reads; try --cache-read 0.05.")
 
 
 if __name__ == "__main__":
