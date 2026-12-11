@@ -17,7 +17,9 @@ KNOWN_BAD_LABELS = {"gsm8k-test-1309"}
 
 def load(results_dir: str) -> dict[str, list[list[dict]]]:
     runs = defaultdict(list)
-    for f in sorted(Path(results_dir).glob("*.jsonl")):
+    # Only the numbered experiment runs (e.g. claude-haiku-5-5_run1.jsonl). A quick local test
+    # run writes latest_run.jsonl, which has a different size and must not be pooled in.
+    for f in sorted(Path(results_dir).glob("*_run[0-9]*.jsonl")):
         recs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         recs = [r for r in recs if "style" in r]
         if recs:

@@ -32,3 +32,12 @@ def test_summary_pools_repeats(tmp_path):
     t = pooled_table(runs["claude-haiku-5-5"])
     assert t["normal"]["runs"] == 2 and t["normal"]["answers"] == 4
     assert t["caveman_answer"]["output_tokens"] < t["normal"]["output_tokens"]
+
+
+def test_summary_ignores_latest_run_file(tmp_path):
+    from caveman.summary import load
+
+    run("fake", "claude-haiku-5-5", "data/gsm8k_sample30.jsonl", 2, str(tmp_path / "m_run1.jsonl"))
+    run("fake", "claude-haiku-5-5", "data/gsm8k_sample30.jsonl", 3, str(tmp_path / "latest_run.jsonl"))
+    runs = load(str(tmp_path))
+    assert len(runs["claude-haiku-5-5"]) == 1
