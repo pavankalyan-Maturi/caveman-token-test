@@ -31,7 +31,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          set -e
+          set -eo pipefail
+          mkdir -p results
           python3 - <<'PY' > runs.txt
           import json
           for r in json.load(open("experiment.json"))["runs"]:
@@ -40,13 +41,13 @@ jobs:
           PY
           while read model n i; do
             echo "=== $model, run $i ==="
-            uv run python -m caveman.run --model "$model" -n "$n" --out "results/${model}_run${i}.jsonl"
+            uv run python -m caveman.run --model "$model" -n "$n" --out "results/${model}_run${i}.jsonl" 2>&1 | tee -a results/experiment_log.txt
           done < runs.txt
       - name: Commit results back to the repo
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f results/*.jsonl || true
+          git add -f results/ || true
           git commit -m "Add experiment results from run ${{ github.run_number }}" || echo "nothing to commit"
           git push
