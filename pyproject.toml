@@ -1,0 +1,13 @@
+[project]
+name = "caveman-token-test"
+version = "0.1.0"
+description = "Does talking like a caveman actually save LLM money? A small, reproducible test."
+requires-python = ">=3.10"
+dependencies = ["anthropic>=0.40", "openai>=1.40"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
